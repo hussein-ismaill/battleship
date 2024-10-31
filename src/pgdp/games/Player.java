@@ -1,0 +1,118 @@
+package pgdp.games;
+
+import static pgdp.PinguLib.*;
+
+public class Player {
+
+	private static final String PLACE_LENGTH_4 = "Place a ship of length 4. Enter the coordinates of both ends.";
+	private static final String PLACE_LENGTH_3 = "Place a ship of length 3.";
+	private static final String PLACE_LENGTH_2 = "Place a ship of length 2.";
+	private static final String PLACE_ERROR = "There is a problem with your coordinates. Try again!";
+
+	private static final String ALREADY_HIT = "Field is already hit!";
+	private static final String MISSED = "You missed. Better luck next time!";
+	private static final String HIT = "You hit it!";
+
+	private static final String ENTER_NUMBER = "Enter number coordinate:";
+	private static final String ENTER_LETTER = "Enter letter coordinate:";
+
+	private int[][] board;
+
+	public Player() {
+	}
+
+	/**
+	 * Generates the player board with 1x ships of length 4, 2x ships of length 3
+	 * and 3x ships of length 2.
+	 */
+	public void generatePlayerBoard() {
+		// TODO 5
+	}
+
+	/**
+	 * Places a ship of given length on the player board.
+	 * 
+	 * @param length
+	 * @param message
+	 */
+	public void placeShip(int length, String message) {
+		// TODO 4
+	}
+
+	/**
+	 * Sets the ship between the two given coordinates.
+	 * 
+	 * @param row1
+	 * @param col1
+	 * @param row2
+	 * @param col2
+	 */
+	public void setShip(int row1, int col1, int row2, int col2) {
+		// TODO 3
+	}
+
+	/**
+	 * Checks the given coordinate if there are no adjacent ships around.
+	 * 
+	 * @param row
+	 * @param col
+	 * @return true if it is not adjacent to any existing ship
+	 */
+	public boolean checkCoordinate(int row, int col) {
+		if (board[row][col] != 0 //
+				|| row + 1 < 8 && board[row + 1][col] != 0 //
+				|| col + 1 < 8 && board[row][col + 1] != 0 //
+				|| row - 1 >= 0 && board[row - 1][col] != 0 //
+				|| col - 1 >= 0 && board[row][col - 1] != 0) {
+			return false;
+		}
+		return true;
+	}
+
+	/**
+	 * Plays one move of the player. Repeatedly asks the player to input coordinates
+	 * until they are valid
+	 * 
+	 * @param aiBoard
+	 * @return true if the player hit a ship
+	 */
+	public boolean play(int[][] aiBoard) {
+		// TODO 6
+		return false;
+	}
+
+	/**
+	 * Reads and returns a number between 1 and 8 (inclusive) from std-in.
+	 * 
+	 * @return the number - 1
+	 */
+	public static int readNumber() {
+		int number = readInt(ENTER_NUMBER);
+		while (number < 1 || number > 8) {
+			number = readInt(ENTER_NUMBER);
+		}
+		return number - 1;
+	}
+
+	/**
+	 * Reads and returns a char between a and h (inclusive) from std-in.
+	 * 
+	 * @return the char - 'a'
+	 */
+	public static int readCharacter() {
+		char character = readChar(ENTER_LETTER);
+		while (character < 'a' || character > 'h') {
+			character = readChar(ENTER_LETTER);
+		}
+		return character - 'a';
+	}
+
+	public int[][] getBoard() {
+		return board;
+	}
+
+	public void setBoard(int[][] board) {
+		this.board = board;
+	}
+
+}
