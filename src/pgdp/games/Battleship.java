@@ -42,7 +42,7 @@ public class Battleship {
 		// TODO 7
 		System.out.println(WELCOME_MESSAGE);
 		int[][] playerBoard = new int[8][8];
-		int[][] aiBoard = new int[8][8];
+		int[][] aiBoard = ai.getBoard();
 
 		printBoard(playerBoard, aiBoard);
 
