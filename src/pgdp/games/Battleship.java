@@ -61,14 +61,14 @@ public class Battleship {
 					playersTurn = false;
 				}
 			} else {
-				boolean hit = ai.play(playerBoard);
+				boolean hit = ai.play(player.getBoard());
 				printBoard(player.getBoard(), aiBoard);
 				if (!hit) {
 					playersTurn = true;
 				}
 			}
 
-			if (!hasShipsLeft(playerBoard)) {
+			if (!hasShipsLeft(player.getBoard())) {
 				System.out.println(LOSE_MESSAGE);
 				return;
 			}
