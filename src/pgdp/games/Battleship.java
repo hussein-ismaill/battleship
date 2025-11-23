@@ -40,6 +40,43 @@ public class Battleship {
 	 */
 	public void game() {
 		// TODO 7
+		System.out.println(WELCOME_MESSAGE);
+		int[][] playerBoard = new int[8][8];
+		int[][] aiBoard = new int[8][8];
+
+		printBoard(playerBoard, aiBoard);
+
+		player.setBoard(playerBoard);
+		player.generatePlayerBoard();
+		System.out.println(PLAY_MESSAGE);
+
+		boolean playersTurn = true;
+
+		while (true) {
+
+			if (playersTurn) {
+				boolean hit = player.play(aiBoard);
+				printBoard(player.getBoard(), aiBoard);
+				if (!hit) {
+					playersTurn = false;
+				}
+			} else {
+				boolean hit = ai.play(playerBoard);
+				printBoard(player.getBoard(), aiBoard);
+				if (!hit) {
+					playersTurn = true;
+				}
+			}
+
+			if (!hasShipsLeft(playerBoard)) {
+				System.out.println(LOSE_MESSAGE);
+				return;
+			}
+			if (!hasShipsLeft(aiBoard)) {
+				System.out.println(WIN_MESSAGE);
+				return;
+			}
+		}
 	}
 
 	/**
@@ -50,6 +87,13 @@ public class Battleship {
 	 */
 	public boolean hasShipsLeft(int[][] board) {
 		// TODO 2
+		for (int i = 0; i < 8; i++) {
+			for (int j = 0; j < 8; j++) {
+				if (board[i][j] == 1) {
+					return true;
+				}
+			}
+		}
 		return false;
 	}
 
@@ -61,6 +105,36 @@ public class Battleship {
 	 */
 	public static void printBoard(int[][] playerBoard, int[][] aiBoard) {
 		// TODO 1
+
+		System.out.println(PRINT_FIRST_LINE);
+		System.out.println(PRINT_SECOND_LINE);
+
+		for(int i = 0; i < 8; i++) {
+			System.out.println(i + 1);
+			for (int j = 0; j < 8; j++) {
+				if (playerBoard[i][j] == 0) {
+					System.out.println(WATER);
+				} else if (playerBoard[i][j] == 1) {
+					System.out.println(PLAYER_BOAT);
+				} else if (playerBoard[i][j] == 2) {
+					System.out.println(BOAT_MISSED);
+				} else if (playerBoard[i][j] == 3) {
+					System.out.println(BOAT_HIT);
+				}
+			}
+			System.out.println("\t\t" + (i + 1));
+
+			for (int j = 0; j < 8; j++) {
+				if (aiBoard[i][j] == 0 || aiBoard[i][j] == 1) {
+					System.out.println(WATER);
+				} else if (aiBoard[i][j] == 2) {
+					System.out.println(BOAT_MISSED);
+				} else if (aiBoard[i][j] == 3) {
+					System.out.println(BOAT_HIT);
+				}
+			}
+			System.out.println();
+		}
 	}
 
 	public Player getPlayer() {

@@ -27,6 +27,13 @@ public class Player {
 	 */
 	public void generatePlayerBoard() {
 		// TODO 5
+		board = new int[8][8];
+		placeShip(4, PLACE_LENGTH_4);
+		placeShip(3, PLACE_LENGTH_3);
+		placeShip(3, PLACE_LENGTH_3);
+		placeShip(2, PLACE_LENGTH_2);
+		placeShip(2, PLACE_LENGTH_2);
+		placeShip(2, PLACE_LENGTH_2);
 	}
 
 	/**
@@ -37,6 +44,22 @@ public class Player {
 	 */
 	public void placeShip(int length, String message) {
 		// TODO 4
+		while (true) {
+			System.out.println(message);
+			int row1 = readNumber();
+			int col1 = readCharacter();
+			int row2 = readNumber();
+			int col2 = readCharacter();
+
+			if (row1<= row2 && col1 <= col2 && (length == row2 - row1 + 1 || length == col2 - col1 + 1) &&
+			checkCoordinate(row1, col1) && checkCoordinate(row2, col2)) {
+				setShip(row1, col1, row2, col2);
+				Battleship.printBoard(board, board);
+				break;
+			} else {
+				System.out.println(PLACE_ERROR);
+			}
+		}
 	}
 
 	/**
@@ -49,6 +72,11 @@ public class Player {
 	 */
 	public void setShip(int row1, int col1, int row2, int col2) {
 		// TODO 3
+		for (int i = row1; i <= row2; i++) {
+			for (int j = col1; j <= col2; j++) {
+				board[i][j] = 1;
+			}
+		}
 	}
 
 	/**
@@ -78,7 +106,24 @@ public class Player {
 	 */
 	public boolean play(int[][] aiBoard) {
 		// TODO 6
-		return false;
+
+		while (true) {
+			int row = readNumber();
+			int col = readCharacter();
+
+			if (aiBoard[row][col] == 2 || aiBoard[row][col] == 3) {
+				System.out.println(ALREADY_HIT);
+				continue;
+			} else if (aiBoard[row][col] == 1) {
+				System.out.println(HIT);
+				aiBoard[row][col] = 3;
+				return true;
+			} else if (aiBoard[row][col] == 0) {
+				System.out.println(MISSED);
+				aiBoard[row][col] = 2;
+				return false;
+			}
+		}
 	}
 
 	/**
