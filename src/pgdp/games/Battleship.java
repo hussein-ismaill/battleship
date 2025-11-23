@@ -110,27 +110,27 @@ public class Battleship {
 		System.out.println(PRINT_SECOND_LINE);
 
 		for(int i = 0; i < 8; i++) {
-			System.out.println(i + 1);
+			System.out.print(i + 1);
 			for (int j = 0; j < 8; j++) {
 				if (playerBoard[i][j] == 0) {
-					System.out.println(WATER);
+					System.out.print(WATER);
 				} else if (playerBoard[i][j] == 1) {
-					System.out.println(PLAYER_BOAT);
+					System.out.print(PLAYER_BOAT);
 				} else if (playerBoard[i][j] == 2) {
-					System.out.println(BOAT_MISSED);
+					System.out.print(BOAT_MISSED);
 				} else if (playerBoard[i][j] == 3) {
-					System.out.println(BOAT_HIT);
+					System.out.print(BOAT_HIT);
 				}
 			}
-			System.out.println("\t\t" + (i + 1));
+			System.out.print("\t\t" + (i + 1));
 
 			for (int j = 0; j < 8; j++) {
 				if (aiBoard[i][j] == 0 || aiBoard[i][j] == 1) {
-					System.out.println(WATER);
+					System.out.print(WATER);
 				} else if (aiBoard[i][j] == 2) {
-					System.out.println(BOAT_MISSED);
+					System.out.print(BOAT_MISSED);
 				} else if (aiBoard[i][j] == 3) {
-					System.out.println(BOAT_HIT);
+					System.out.print(BOAT_HIT);
 				}
 			}
 			System.out.println();
