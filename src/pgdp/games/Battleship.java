@@ -68,12 +68,12 @@ public class Battleship {
 				}
 			}
 
-			if (!hasShipsLeft(player.getBoard())) {
-				System.out.println(LOSE_MESSAGE);
-				return;
-			}
 			if (!hasShipsLeft(aiBoard)) {
 				System.out.println(WIN_MESSAGE);
+				return;
+			}
+			if (!hasShipsLeft(player.getBoard())) {
+				System.out.println(LOSE_MESSAGE);
 				return;
 			}
 		}
